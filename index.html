@@ -1,0 +1,168 @@
+<!DOCTYPE html>\n<html lang="en" data-theme="maroon" data-font="classic"><head>
+<meta charset="utf-8">
+<title>University Newsletter</title>
+<meta name="claude:search" content="A three-page academic university newsletter with a masthead, articles, photos and captions. Editors add or change articles, upload images, and switch themes, fonts and layouts. Content is kept in a database. Looks like a printed campus gazette or journal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Source+Serif+4:wght@400;600&amp;family=Merriweather:wght@400;700&amp;family=Inter:wght@400;600&amp;family=Lora:wght@400;600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Noto+Serif+Devanagari:wght@400;600&amp;family=Noto+Serif+Bengali:wght@400;600&amp;display=swap">
+<style>
+:root{--ink:#2b1a1a;--accent:#7a1f2b;--accent2:#b8893b;--paper:#fffdf9;--bg:#ece6dd;--muted:#6b5f5f;
+--hf:'Playfair Display','Noto Serif Devanagari','Noto Serif Bengali',Georgia,serif;--bf:'Source Serif 4','Noto Serif Devanagari','Noto Serif Bengali',Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[data-theme=navy]{--ink:#17233a;--accent:#1f3a5f;--accent2:#b08d3c;--paper:#fcfdff;--bg:#e4e9f0;--muted:#5a6578}
+[data-theme=green]{--ink:#17291f;--accent:#1f5a46;--accent2:#a8812c;--paper:#fdfffc;--bg:#e5ece6;--muted:#566359}
+[data-theme=charcoal]{--ink:#202427;--accent:#2f3437;--accent2:#8a6d3b;--paper:#ffffff;--bg:#e8e8e8;--muted:#666}
+[data-theme=saffron]{--ink:#33200f;--accent:#b4531a;--accent2:#7a1f2b;--paper:#fffcf7;--bg:#f2e8da;--muted:#75604c}
+[data-font=modern]{--hf:'Merriweather','Noto Serif Devanagari','Noto Serif Bengali',Georgia,serif;--bf:'Inter','Noto Serif Devanagari','Noto Serif Bengali',Arial,sans-serif}
+[data-font=humanist]{--hf:'Lora','Noto Serif Devanagari','Noto Serif Bengali',Georgia,serif;--bf:'Source Sans 3','Noto Serif Devanagari','Noto Serif Bengali',Arial,sans-serif}
+*{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font:600 13px Arial,sans-serif}
+.bar span{color:var(--muted);margin-right:auto}
+button,select,input,textarea{font:inherit}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:4px;padding:7px 12px;cursor:pointer;font:600 13px Arial,sans-serif}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.sm{padding:3px 8px;font-size:12px}
+.sheet{background:var(--paper);box-shadow:0 2px 14px rgba(0,0,0,.18);padding:28px 32px 20px;min-height:760px;border-top:8px solid var(--accent)}
+.mast{display:flex;align-items:center;gap:16px;border-bottom:3px double var(--accent);padding-bottom:12px;margin-bottom:6px}
+.mast .mid{flex:1;text-align:center}
+.mast .web{font:600 13px Arial,sans-serif;color:var(--accent);text-align:right;min-width:110px}
+.sa{font-family:Kokila,'Noto Serif Devanagari',serif;font-size:1.3em;font-weight:600;color:var(--accent);line-height:1.2}
+.as{font-family:Mangal,'Nirmala UI','Noto Serif Bengali',serif;font-size:1.05em;color:var(--accent)}
+@media(max-width:700px){.mast{flex-wrap:wrap;justify-content:center}.mast .web{text-align:center}}
+.mast img{max-height:70px;max-width:160px;object-fit:contain}
+.mast .uni{font:600 13px var(--bf);letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:4px 0}
+.mast h1{font:700 40px/1.1 var(--hf);margin:2px 0;color:var(--accent)}
+.mast .tag{font-style:italic;color:var(--muted);margin:0}
+.issue{display:flex;justify-content:space-between;font:600 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--accent);padding:6px 0;margin-bottom:16px;color:var(--muted)}
+.nav{display:flex;gap:4px;margin:0 0 -1px;flex-wrap:wrap}
+.nav button{border:1px solid var(--accent);border-bottom:0;background:var(--bg);color:var(--accent);padding:7px 16px;cursor:pointer;font:600 13px Arial,sans-serif;border-radius:4px 4px 0 0}
+.nav button.on{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 26px}
+.art{grid-column:span var(--s,1);position:relative;border-bottom:1px solid #0001;padding-bottom:14px}
+.art .cat{font:600 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2)}
+.art h2{font:700 22px/1.25 var(--hf);margin:2px 0 4px;color:var(--accent)}
+.art .by{font-size:13px;color:var(--muted);margin:0 0 8px}
+.art figure{margin:0 0 10px}
+.art img{width:100%;max-height:340px;object-fit:cover;display:block;border:1px solid #0002}
+.art figcaption{font-size:12px;color:var(--muted);font-style:italic;margin-top:3px}
+.art p{margin:0 0 8px;text-align:justify;hyphens:auto;font-size:15px}
+.art h3{font:700 16px var(--hf);margin:10px 0 4px}
+.cols .body{column-count:var(--c,1);column-gap:24px}
+.ctl{position:absolute;top:0;right:0;display:flex;gap:3px;background:var(--paper);padding:2px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:80px 10px}
+.foot{margin-top:18px;border-top:1px solid var(--accent);padding-top:6px;text-align:center;font-size:12px;color:var(--muted)}
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:50}
+.ov[hidden]{display:none}
+.dlg{background:#fff;color:#222;max-width:560px;width:100%;padding:18px;border-radius:6px;font:14px Arial,sans-serif}
+.dlg h3{margin:0 0 10px;font:700 18px Arial}
+.dlg label{display:block;margin:8px 0 2px;font-weight:600;font-size:12px}
+.dlg input,.dlg select,.dlg textarea{width:100%;padding:6px;border:1px solid #bbb;border-radius:4px}
+.dlg textarea{min-height:170px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.hint{font-size:11px;color:#666}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.art{grid-column:1!important}.sheet{padding:18px}.mast h1{font-size:28px}.cols .body{column-count:1}}
+@media print{body,html{background:#fff}.bar,.nav,.ctl{display:none!important}#app{max-width:none;padding:0}.sheet{box-shadow:none;page-break-after:always;min-height:0}}
+/* Consistent photograph sizing across every article and page */
+.art figure{width:100%;overflow:hidden}
+.art img{width:100%;height:230px;max-height:none;object-fit:cover;object-position:center}
+.mast>img{width:120px;height:70px;object-fit:contain}
+@media(max-width:700px){.art img{height:210px}}
+@media print{.art img{height:230px;object-fit:cover}}
+\n.bar button:not(:last-child){display:none}.ctl{display:none!important}</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="ov" id="ov" hidden=""><div class="dlg" id="dlg"></div></div>
+<script type="application/json" id="snap">{"S":{"title":"University Newsletter","uni":"Kumar Bhaskar Varma Sanskrit and Ancient Studies University","uniSa":"कुमारभास्करवर्मसंस्कृत-पुरातनाध्ययनविश्वविद्यालयः","uniAs":"কুমাৰ ভাস্কৰ বৰ্মা সংস্কৃত আৰু পুৰাতন অধ্যয়ন বিশ্ববিদ্যালয়","web":"kbvsasun.ac.in","tagline":"News, research and campus life","issue":"Vol. 1, Issue 1","date":"","footer":"Published by the Publication Cell and MD Library, KBVSASUN","theme":"maroon","font":"classic","pages":3,"logo":""},"A":[]}</script>
+<script>
+const DEF={title:"University Newsletter",uni:"Kumar Bhaskar Varma Sanskrit and Ancient Studies University",uniSa:"कुमारभास्करवर्मसंस्कृत-पुरातनाध्ययनविश्वविद्यालयः",uniAs:"কুমাৰ ভাস্কৰ বৰ্মা সংস্কৃত আৰু পুৰাতন অধ্যয়ন বিশ্ববিদ্যালয়",web:"kbvsasun.ac.in",tagline:"News, research and campus life",issue:"Vol. 1, Issue 1",date:"",footer:"Published by the Publication Cell and MD Library, KBVSASUN",theme:"maroon",font:"classic",pages:3,logo:""};
+let S={...DEF},A=[],pg=1,editing=false;
+const $=id=>document.getElementById(id);
+const h=(t,a={},...kids)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==="class")e.className=v;else if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==null&&v!==false)e.setAttribute(k,v)}kids.flat(Infinity).forEach(x=>{if(x!==null&&x!==undefined)e.append(x instanceof Node?x:document.createTextNode(String(x)))});return e};
+const uid=()=> "a"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s||"");
+function save(){try{localStorage.setItem("kbvasu-newsletter-v1",JSON.stringify({S,A}))}catch(e){alert("Browser storage is full. Export a backup and reduce image sizes.");}}
+function load(){try{const x=JSON.parse(localStorage.getItem("kbvasu-newsletter-v1")||"null");if(x){S={...DEF,...x.S};A=Array.isArray(x.A)?x.A:[]}}catch(e){};try{const x=JSON.parse($("snap").textContent||"{}");if(x.S){S={...DEF,...x.S};A=x.A||[]}}catch(e){}}
+function paragraphs(txt){return esc(txt).split(/\n{2,}/).filter(Boolean).map(p=>p.startsWith("## ")?h("h3",{},p.slice(3)):h("p",{},p))}
+function render(){
+ document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.font=S.font;
+ const app=$("app");app.replaceChildren();
+ const bar=h("div",{class:"bar"},h("span",{},"Newsletter editor · changes are saved in this browser"));
+ bar.append(h("button",{class:"btn",onclick:()=>articleDialog()},"+ Add article"),
+ h("button",{class:"btn alt",onclick:settingsDialog},"Masthead & design"),
+ h("button",{class:"btn alt",onclick:backup},"Export backup"),
+ h("button",{class:"btn alt",onclick:()=> $("importFile").click()},"Import backup"),
+ h("button",{class:"btn alt",onclick:exportSite},"Export website"),
+ h("button",{class:"btn alt",onclick:()=>{editing=!editing;render() }},editing?"Preview":"Edit"),
+ h("button",{class:"btn alt",onclick:()=>window.print()},"Print"));
+ app.append(bar);
+ const importFile=h("input",{id:"importFile",type:"file",accept:"application/json",hidden:"hidden"});
+ importFile.addEventListener("change",async()=>{const f=importFile.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.settings||!Array.isArray(x.articles))throw Error("Invalid backup file");S={...DEF,...x.settings};A=x.articles;save();render()}catch(e){alert("Could not import this backup: "+e.message)}});
+ app.append(importFile);
+ const nav=h("div",{class:"nav"});for(let i=1;i<=Number(S.pages);i++)nav.append(h("button",{class:i===pg?"on":"",onclick:()=>{pg=i;render()}},`Page ${i}`));app.append(nav);
+ const sheet=h("div",{class:"sheet"}),mast=h("div",{class:"mast"});
+ if(S.logo)mast.append(h("img",{src:S.logo,alt:"University logo"}));
+ mast.append(h("div",{class:"mid"},
+ S.uniSa?h("div",{class:"sa",lang:"sa"},S.uniSa):null,
+ S.uniAs?h("div",{class:"as",lang:"as"},S.uniAs):null,
+ h("div",{class:"uni"},S.uni),h("h1",{},S.title),
+ S.tagline?h("p",{class:"tag"},S.tagline):null),h("div",{class:"web"},S.web));
+ sheet.append(mast,h("div",{class:"issue"},h("span",{},S.issue),h("span",{},`Page ${pg} of ${S.pages}`),h("span",{},S.date)));
+ const grid=h("div",{class:"grid"}),items=A.filter(a=>Number(a.page)===pg).sort((a,b)=>(a.order||0)-(b.order||0));
+ if(!items.length)grid.append(h("div",{class:"empty"},editing?"No articles on this page. Select Add article to begin.":"No articles on this page."));
+ items.forEach((a,i)=>{const el=h("article",{class:"art"+(a.cols>1?" cols":""),style:`--s:${Math.min(3,Math.max(1,Number(a.span)||1))};--c:${a.cols||1}`});
+ if(editing)el.append(h("div",{class:"ctl"},h("button",{class:"btn sm",onclick:()=>articleDialog(a)},"Edit"),h("button",{class:"btn sm alt",onclick:()=>move(a,-1)},"↑"),h("button",{class:"btn sm alt",onclick:()=>move(a,1)},"↓"),h("button",{class:"btn sm alt",onclick:()=>removeArticle(a)},"Delete")));
+ if(a.cat)el.append(h("div",{class:"cat"},a.cat));el.append(h("h2",{},a.title||"Untitled"));
+ if(a.by)el.append(h("p",{class:"by"},a.by));
+ if(a.img)el.append(h("figure",{},h("img",{src:a.img,alt:a.caption||a.title||"",loading:"lazy"}),a.caption?h("figcaption",{},a.caption):null));
+ el.append(h("div",{class:"body"},paragraphs(a.text)));grid.append(el)});
+ sheet.append(grid,h("div",{class:"foot"},S.footer));app.append(sheet);
+}
+function open(){ $("ov").hidden=false } function close(){ $("ov").hidden=true;$("dlg").replaceChildren() }
+function field(label,el){return h("div",{},h("label",{},label),el)}
+function select(id,opts,value){const s=h("select",{id});opts.forEach(([v,t])=>{const o=h("option",{value:v},t);o.selected=String(v)===String(value);s.append(o)});return s}
+function textInput(id,value){return h("input",{id,value:value||""})}
+function imageUpload(current,onChange,label){const wrap=h("div",{}),status=h("div",{class:"hint"},current?"Image ready":"No image selected");
+ const inp=h("input",{type:"file",accept:"image/*"});
+ inp.addEventListener("change",async()=>{const f=inp.files[0];if(!f)return;if(!f.type.startsWith("image/"))return alert("Please choose an image file.");
+ status.textContent="Preparing image…";try{const data=await compressImage(f);onChange(data);status.textContent=`Ready: ${f.name} (optimised for the newsletter)`}catch(e){status.textContent="Could not load image: "+e.message}});
+ wrap.append(h("label",{},label),inp,status,h("button",{class:"btn sm alt",type:"button",onclick:()=>{onChange("");status.textContent="Image removed"}},"Remove"));return wrap}
+function compressImage(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=reject;r.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const max=1800,scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.82))};im.src=r.result};r.readAsDataURL(file)})}
+function articleDialog(old){let a=old?{...old}:{id:uid(),page:pg,order:Date.now(),span:1,cols:1,title:"",cat:"",by:"",text:"",img:"",caption:""};const d=$("dlg");d.replaceChildren(h("h3",{},old?"Edit article":"Add article"));
+ const inp=id=>$(id).value;
+ d.append(field("Headline",textInput("a_title",a.title)),
+ h("div",{class:"row"},field("Section label",textInput("a_cat",a.cat)),field("Author / byline",textInput("a_by",a.by))),
+ field("Article text (blank line between paragraphs; begin a line with ## for a subheading)",h("textarea",{id:"a_text"},a.text)),
+ imageUpload(a.img,v=>a.img=v,"Upload article photograph"),
+ field("Photo caption",textInput("a_caption",a.caption)),
+ h("div",{class:"row"},field("Page",select("a_page",[[1,"Page 1"],[2,"Page 2"],[3,"Page 3"]],a.page)),field("Article width",select("a_span",[[1,"One column"],[2,"Two columns"],[3,"Full width"]],a.span)),field("Text columns",select("a_cols",[[1,"One"],[2,"Two"],[3,"Three"]],a.cols))),
+ h("p",{class:"hint"},"Photos are resized automatically. Use landscape or portrait images; the layout applies consistent sizing across all articles."),
+ h("div",{class:"acts"},h("button",{class:"btn alt",onclick:close},"Cancel"),h("button",{class:"btn",onclick:()=>{a.title=inp("a_title").trim();if(!a.title)return alert("Enter an article headline.");a.cat=inp("a_cat");a.by=inp("a_by");a.text=inp("a_text");a.caption=inp("a_caption");a.page=Number(inp("a_page"));a.span=Number(inp("a_span"));a.cols=Number(inp("a_cols"));A=A.filter(x=>x.id!==a.id).concat(a);save();close();render()} },"Save article")));
+ open()}
+function settingsDialog(){let s={...S},d=$("dlg");d.replaceChildren(h("h3",{},"Newsletter masthead and design"));
+ const g=id=>$(id).value;
+ d.append(h("div",{class:"row"},field("Colour theme",select("s_theme",[["maroon","Maroon & gold"],["navy","Navy & gold"],["green","Forest green"],["charcoal","Charcoal"],["saffron","Saffron"]],s.theme)),field("Font set",select("s_font",[["classic","Classic serif"],["modern","Modern"],["humanist","Humanist"],],s.font))),
+ field("Number of pages",select("s_pages",[[2,"2 pages"],[3,"3 pages"]],s.pages)),
+ field("Newsletter title",textInput("s_title",s.title)),field("University name",textInput("s_uni",s.uni)),field("Sanskrit name",textInput("s_sa",s.uniSa)),field("Assamese name",textInput("s_as",s.uniAs)),field("Website",textInput("s_web",s.web)),field("Tagline",textInput("s_tag",s.tagline)),
+ h("div",{class:"row"},field("Issue / volume",textInput("s_issue",s.issue)),field("Date",textInput("s_date",s.date))),
+ field("Footer",textInput("s_footer",s.footer)),imageUpload(s.logo,v=>s.logo=v,"Upload university logo"),
+ h("p",{class:"hint"},"These settings apply to every page. The same fonts, colours, margins and photo rules are used throughout."),
+ h("div",{class:"acts"},h("button",{class:"btn alt",onclick:close},"Cancel"),h("button",{class:"btn",onclick:()=>{Object.assign(s,{theme:g("s_theme"),font:g("s_font"),pages:Number(g("s_pages")),title:g("s_title"),uni:g("s_uni"),uniSa:g("s_sa"),uniAs:g("s_as"),web:g("s_web"),tagline:g("s_tag"),issue:g("s_issue"),date:g("s_date"),footer:g("s_footer")});S=s;if(pg>S.pages)pg=1;save();close();render()} },"Save design")));
+ open()}
+function move(a,delta){const list=A.filter(x=>Number(x.page)===Number(a.page)).sort((x,y)=>(x.order||0)-(y.order||0)),i=list.findIndex(x=>x.id===a.id),j=i+delta;if(j<0||j>=list.length)return;const t=list[i].order;list[i].order=list[j].order;list[j].order=t;save();render()}
+function removeArticle(a){if(!confirm("Delete this article?"))return;A=A.filter(x=>x.id!==a.id);save();render()}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=h("a",{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function backup(){download("KBVASU_Newsletter_Backup.json",JSON.stringify({settings:S,articles:A},null,2),"application/json")}
+function exportSite(){const copy=document.documentElement.cloneNode(true);copy.querySelector("#app").replaceChildren();copy.querySelector("#ov").setAttribute("hidden","");copy.querySelector("#snap").textContent=JSON.stringify({S,A}).replace(/</g,"\\u003c");
+ const script=copy.querySelector("script:not([type])");script.textContent=script.textContent.replace('let S={...DEF},A=[],pg=1,editing=true;','let S={...DEF},A=[],pg=1,editing=false;').replace('load();render();','load();render();');
+ // Reader copy hides editing controls and retains page navigation and print.
+ const css=copy.querySelector("style");css.textContent+="\\n.bar button:not(:last-child){display:none}.ctl{display:none!important}";
+ download("KBVASU_University_Newsletter.html","<!DOCTYPE html>\\n"+copy.outerHTML,"text/html");
+ alert("Website HTML exported. Upload this file to a web host, then embed its public URL in Google Sites.");}
+load();render();
+</script>
+
+</body></html>
